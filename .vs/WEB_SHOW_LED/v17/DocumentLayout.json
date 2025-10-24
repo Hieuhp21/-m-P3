@@ -1,0 +1,432 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\views\\listleds\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:views\\listleds\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\controllers\\listledscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:controllers\\listledscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\controllers\\showchartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:controllers\\showchartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\views\\showchart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:views\\showchart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\1updatecmd\\update-database.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:1updatecmd\\update-database.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\wwwroot\\image\\p2-1f.png||{177559E0-D141-11D0-92DF-00A0C9138C45}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:wwwroot\\image\\p2-1f.png||{177559E0-D141-11D0-92DF-00A0C9138C45}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\class\\pathtojson.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:class\\pathtojson.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\views\\listrooms\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:views\\listrooms\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\views\\user\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:views\\user\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\views\\listrooms\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:views\\listrooms\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\models\\entities\\listled.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:models\\entities\\listled.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\views\\ckhistory\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:views\\ckhistory\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\wwwroot\\css\\showchart.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:wwwroot\\css\\showchart.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\wwwroot\\css\\showchart2.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:wwwroot\\css\\showchart2.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\wwwroot\\css\\site1.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:wwwroot\\css\\site1.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|d:\\a_project\\\u0111\u1ED9 \u1EA9m p3\\web_show_led-bh\\web_show_led-bh\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BB9117FB-5E10-4B7B-8FEF-6E7F667C13A7}|WEB_SHOW_LED.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 244,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{fabf9319-47eb-497e-b8f6-d9f73fba5f55}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:2:0:{fabf9319-47eb-497e-b8f6-d9f73fba5f55}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "site.css",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\site.css",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "wwwroot\\css\\site.css",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2024-09-10T02:36:40.32Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAH8AAAAAAAAAAAAAwIoAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-09-10T03:05:26.312Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\ListRooms\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Views\\ListRooms\\Edit.cshtml",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\ListRooms\\Edit.cshtml",
+              "RelativeToolTip": "Views\\ListRooms\\Edit.cshtml",
+              "ViewState": "AQIAACUAAAAAAAAAAADwv0EAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-09-11T09:12:12.841Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAACbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2024-09-10T02:06:19.272Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ShowChartController.cs",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Controllers\\ShowChartController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ShowChartController.cs",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Controllers\\ShowChartController.cs",
+              "RelativeToolTip": "Controllers\\ShowChartController.cs",
+              "ViewState": "AgIAAIwAAAAAAAAAAAAuwKIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-30T08:55:40.212Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Update-database.txt",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\1UpdateCMD\\Update-database.txt",
+              "RelativeDocumentMoniker": "1UpdateCMD\\Update-database.txt",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\1UpdateCMD\\Update-database.txt",
+              "RelativeToolTip": "1UpdateCMD\\Update-database.txt",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2024-10-14T03:42:30.093Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\ShowChart\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\ShowChart\\Index.cshtml",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\ShowChart\\Index.cshtml",
+              "RelativeToolTip": "Views\\ShowChart\\Index.cshtml",
+              "ViewState": "AQIAAM8AAAAAAAAAAAAYwOEAAABBAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-09-11T03:20:33.779Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ListLedsController.cs",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Controllers\\ListLedsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ListLedsController.cs",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Controllers\\ListLedsController.cs",
+              "RelativeToolTip": "Controllers\\ListLedsController.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAwwEwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-17T02:22:43.302Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\ListLeds\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\ListLeds\\Index.cshtml",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\ListLeds\\Index.cshtml",
+              "RelativeToolTip": "Views\\ListLeds\\Index.cshtml",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAAwFgAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-09-11T06:30:36.298Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_LoginPartial.cshtml",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_LoginPartial.cshtml",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_LoginPartial.cshtml",
+              "ViewState": "AgIAADIBAAAAAAAAAAAuwEEBAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-09-11T04:58:36.524Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\ListRooms\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\ListRooms\\Index.cshtml",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\ListRooms\\Index.cshtml",
+              "RelativeToolTip": "Views\\ListRooms\\Index.cshtml",
+              "ViewState": "AQIAAFsAAAAAAAAAAADwv14AAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-09-11T06:30:08.201Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\User\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\User\\Index.cshtml",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\User\\Index.cshtml",
+              "RelativeToolTip": "Views\\User\\Index.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABEAAAApAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-09-11T06:39:34.423Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "P2-1F.png - PNG [1584x736, 32 bit, PNG]",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\wwwroot\\image\\P2-1F.png",
+              "RelativeDocumentMoniker": "wwwroot\\image\\P2-1F.png",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\wwwroot\\image\\P2-1F.png - PNG [1584x736, 32 bit, PNG]",
+              "RelativeToolTip": "wwwroot\\image\\P2-1F.png - PNG [1584x736, 32 bit, PNG]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
+              "WhenOpened": "2024-09-18T06:22:12.18Z",
+              "EditorCaption": " - PNG [1584x736, 32 bit, PNG]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "PathtoJson.cs",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Class\\PathtoJson.cs",
+              "RelativeDocumentMoniker": "Class\\PathtoJson.cs",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Class\\PathtoJson.cs",
+              "RelativeToolTip": "Class\\PathtoJson.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-18T07:21:54.445Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AQIAAAYAAAAAAAAAAAAAABMAAABCAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-09-11T04:58:15.834Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ListLed.cs",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Models\\Entities\\ListLed.cs",
+              "RelativeDocumentMoniker": "Models\\Entities\\ListLed.cs",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Models\\Entities\\ListLed.cs",
+              "RelativeToolTip": "Models\\Entities\\ListLed.cs",
+              "ViewState": "AQIAAAMAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-17T02:44:01.985Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "showchart2.css",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\wwwroot\\css\\showchart2.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\showchart2.css",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\wwwroot\\css\\showchart2.css",
+              "RelativeToolTip": "wwwroot\\css\\showchart2.css",
+              "ViewState": "AQIAALgAAAAAAAAAAIAwwAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2024-09-11T03:16:06.149Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "showchart.css",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\wwwroot\\css\\showchart.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\showchart.css",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\wwwroot\\css\\showchart.css",
+              "RelativeToolTip": "wwwroot\\css\\showchart.css",
+              "ViewState": "AQIAABQAAAAAAAAAAIAwwBoAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2024-09-11T03:17:40.776Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\CkHistory\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\CkHistory\\Index.cshtml",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Views\\CkHistory\\Index.cshtml",
+              "RelativeToolTip": "Views\\CkHistory\\Index.cshtml",
+              "ViewState": "AQIAAJMAAAAAAAAAAAAAAJ8AAAAYAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-09-11T03:35:04.412Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "site1.css",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\wwwroot\\css\\site1.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\site1.css",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\wwwroot\\css\\site1.css",
+              "RelativeToolTip": "wwwroot\\css\\site1.css",
+              "ViewState": "AQIAAHkBAAAAAAAAAAAAAI8BAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2024-09-10T02:36:36.764Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Properties\\launchSettings.json",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Properties\\launchSettings.json",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAAfAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2024-09-10T02:27:54.232Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2024-09-10T02:27:22.454Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "D:\\A_Project\\\u0110\u1ED9 \u1EA9m P3\\WEB_SHOW_LED-BH\\WEB_SHOW_LED-BH\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AQIAAIUAAAAAAAAAAAAIwAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-10T02:05:18.386Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 244,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

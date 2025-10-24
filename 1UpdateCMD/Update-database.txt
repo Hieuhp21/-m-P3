@@ -1,0 +1,1 @@
+Scaffold-DbContext "Data Source=DESKTOP-84GG24H\\BAA;Initial Catalog=Dataled;Persist Security Info=True;User ID=sa;Password=Baoanjsc.com.vn@96" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models\Entities

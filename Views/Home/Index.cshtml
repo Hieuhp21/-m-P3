@@ -1,0 +1,253 @@
+﻿@using WEB_SHOW_LED.Controllers;
+@model WEB_SHOW_LED.Dataconfig;
+@{
+    ViewData["Title"] = "Home Page";
+
+    string userEmail = User.Identity?.Name?.ToLower() ?? "";
+    bool isSuperAdmin = userEmail == "superadmin@gmail.com";
+}
+
+@if (TempData["AlertMessage"] != null)
+{
+    <div id="AlertBox" class="alert @TempData["AlertType"] hide" role="alert">
+        @TempData["AlertMessage"]
+    </div>
+}
+
+<div style="">
+    <div style="inline">
+        <select class="input cboxFloor" name="bell" id="cbfloor" style="flex: 1;" onchange="cboxchange(this.value)" hidden="hidden">
+        </select>
+        <span style="font-weight:700;color:black;font-size:27px;margin-left:600px">Temperature and humidity control system</span>
+    </div>
+
+
+    <div id="IMGIVI">
+    </div>
+
+    <div id="List_box_led">
+    </div>
+
+</div>
+
+<script>
+
+    let userEmail = "@userEmail";
+    let isSuperAdmin = @isSuperAdmin.ToString().ToLower();
+
+    let cboxfloor = document.getElementById("cbfloor");
+    let ImgIVI = document.getElementById("IMGIVI");
+
+    // Fetch list_room from API
+    function fetchListRoomAndInitialize() {
+        $.post('@Url.Action("GetListRooms", "ShowChart")', function (data) {
+            if (typeof data === 'string') {
+                try {
+                    data = JSON.parse(data);
+                } catch (e) {
+                    console.error("Failed to parse API response:", e);
+                    cboxchange(1);
+                    return;
+                }
+            }
+
+            if (!Array.isArray(data)) {
+                console.error("Expected an array from API, but received:", data);
+                // Fallback to default floor 1
+                cboxchange(1);
+                return;
+            }
+
+            let allFloors = [...new Set(data.map(r => r.Floor))].sort((a, b) => a - b);
+            let accessibleFloors = [];
+            if (isSuperAdmin) {
+                accessibleFloors = allFloors;
+            } else {
+                accessibleFloors = [...new Set(data.filter(r => {
+                    if (!r.ListUser) return false;
+                    let users = r.ListUser.split('|').map(e => e.trim().toLowerCase());
+                    return users.includes(userEmail);
+                }).map(r => r.Floor))].sort((a, b) => a - b);
+            }
+
+            let defaultFloor = accessibleFloors[0] || 1;
+            let showDropdown = isSuperAdmin || accessibleFloors.length > 1;
+
+            if (showDropdown) {
+                cboxfloor.hidden = false;
+                let optionsHtml = accessibleFloors.map(f => `<option value="${f}" ${f === defaultFloor ? 'selected' : ''}>area ${f}</option>`).join('');
+                cboxfloor.innerHTML = optionsHtml;
+            } else {
+                cboxfloor.hidden = true;
+            }
+
+            cboxchange(defaultFloor);
+        }).fail(function (jqXHR, textStatus, errorThrown) {
+            console.error("API call failed:", textStatus, errorThrown);
+            // Fallback to default floor 1
+            cboxchange(1);
+        });
+    }
+
+    //Event Cbox Change value
+    function cboxchange(idfloor) {
+        ImgIVI.innerHTML = '<img border="1px" width="1800" src="/image/P3.png"/>';
+        if (idfloor == "1") {
+            ImgIVI.innerHTML = '<img border="1px" width="1800" src="/image/P3.png"/>';
+        }
+        else if (idfloor == "2") {
+            ImgIVI.innerHTML = '<img border="1px" width="1800" src="/image/oven.jpg"/>';
+        }
+        // Add more else if for new floors as needed
+
+        UpdateListboxLed(idfloor);
+    }
+
+    let IDlsboxshow = new Array();
+
+    //Update list led to List box
+    function UpdateListboxLed(value) {
+        if (lsleds == null) setTimeout(UpdateListboxLed, 500, value);
+        else {
+
+            IDlsboxshow = new Array();
+
+            let listboxled = document.getElementById("List_box_led");
+
+            listboxled.innerHTML = "";
+
+            let htmlinter = "";
+            if (value == "1")
+                lsleds.forEach(function (led) {
+                    if (lsidLedall.includes(led.IdLed)) {
+
+                        let ID = led.IdLed;
+                        let Nameled = GetnameLED(ID);
+
+                        let colorled;
+                        if (ID == 1) colorled = "colorgreen";
+                        // else if (ID <= 17) colorled = "colororange";
+                        // else if (ID <= 27) colorled = "coloryellow";
+                        // else if (ID <= 31) colorled = "colorred";
+                        // else if (ID <= 32) colorled = "colorgray";
+                        // else if (ID <= 34) colorled = "colorblue";
+                        // else if (ID == 35) colorled = "colorpe";
+
+                        if (colorled != null) {
+                            IDlsboxshow.push(ID);
+                            htmlinter += ' <button onclick="window.location.href=\'/ShowChart?Idled=' + ID + '\'" id="boxled' + ID + '" class="boxlayout pointbox' + ID + ' ' + colorled + '"> <div class="boxlayout-name"> ' + Nameled + '  </div> <div id="templed' + ID + '" class="boxlayout-temp colortemp"> ...°C </div> <div id="humiled' + ID + '" class="boxlayout-humi"> ...% </div> </button> '
+                        }
+
+                    }
+                });
+            else if (value == "2")
+                lsleds.forEach(function (led) {
+                    if (lsidLedall.includes(led.IdLed)) {
+
+                        let ID = led.IdLed;
+                        let Nameled = GetnameLED(ID);
+
+                        let colorled;
+                        if (ID >= 2 && ID <= 10) colorled = "colorgreen";
+                        else if (ID >= 42 && ID <= 49) colorled = "coloryellow";
+                        else if (ID >= 50 && ID <= 51) colorled = "colorblue";
+                        else if (ID == 52) colorled = "colorgray";
+
+                        if (colorled != null) {
+                            IDlsboxshow.push(ID);
+                            htmlinter += ' <button onclick="window.location.href=\'/ShowChart?Idled=' + ID + '\'" id="boxled' + ID + '" class="boxlayout pointbox' + ID + ' ' + colorled + '"> <div class="boxlayout-name"> ' + Nameled + '  </div> <div id="templed' + ID + '" class="boxlayout-temp colortemp"> ...°C </div> <div id="humiled' + ID + '" class="boxlayout-humi"> ...% </div> </button> '
+                        }
+
+                    }
+                });
+            // Add else if (value == "3") { ... } for new floors with their LED ID ranges and colors
+
+            listboxled.innerHTML = htmlinter;
+
+            Updatalsbox();
+        }
+
+    }
+
+    // Update data to all box show
+    function Updatalsbox() {
+        $.post('@Url.Action("Getalldatanow", "ShowChart")', { Allidled: IDlsboxshow.join() },
+            function (input) {
+
+                if (input != "") {
+                    let lsdatalednow = JSON.parse(input);
+                    lsdatalednow.forEach(function (lednow) {
+                        let IDled = lednow.id_led;
+
+                        if (IDlsboxshow.includes(IDled)) {
+                            let lbtemp = document.getElementById("templed" + IDled);
+                            let lbhumi = document.getElementById("humiled" + IDled);
+
+                            if (lednow.alarm == 9) {
+                                lbtemp.innerHTML = "Dis. LED";
+                                lbhumi.innerHTML = "...";
+                            }
+                            else if (lednow.alarm == 10) {
+                                lbtemp.innerHTML = "Dis. PLC";
+                                lbhumi.innerHTML = "...";
+                            }
+                            else {
+                                lbtemp.innerHTML = lednow.Temp + "°C";
+                                lbhumi.innerHTML = lednow.Humi + "%";
+                                if (lednow.alarm == 1 || lednow.alarm == 3 || lednow.alarm == 5 || lednow.alarm == 6 || lednow.alarm == 7 || lednow.alarm == 8) {
+                                    lbtemp.classList.add('blink');
+                                } else {
+                                    lbtemp.classList.remove('blink');
+                                }
+                                if (lednow.alarm == 2 || lednow.alarm == 4 || lednow.alarm == 5 || lednow.alarm == 6 || lednow.alarm == 7 || lednow.alarm == 8) {
+                                    lbhumi.classList.add('blink');
+                                } else {
+                                    lbhumi.classList.remove('blink');
+                                }
+                            }
+
+                            let boxled = document.getElementById("boxled" + IDled);
+
+                            if (lednow.alarm != 0) {
+                                boxled.classList.add('boxledalarm');
+                            }
+                            else {
+                                boxled.classList.remove('boxledalarm');
+                            }
+                        }
+
+                    });
+                }
+
+            }
+        );
+    }
+
+    function update() {
+        Updatalsbox();
+        setTimeout(update, @Model.Refresh);
+    }
+
+    // Initialize
+    fetchListRoomAndInitialize();
+
+    setTimeout(Updatalsbox, 1000);
+
+    update();
+
+</script>
+
+
+@{
+    HomeController.ResetMess();
+}
+
+@section scripts {
+    <script>
+        $(function () {
+            $('#AlertBox').removeClass('hide');
+            $('#AlertBox').delay(2000).slideUp(500);
+        });
+
+    </script>
+}

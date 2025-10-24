@@ -1,0 +1,490 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using WEB_SHOW_LED.Data;
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var user = await UserManager.FindByNameAsync(User?.Identity?.Name);
+        string _Name = user?.FirstName + " " + user?.LastName;
+
+       
+        <li class="nav-item">
+            <a class="btnnotifi" data-bs-toggle="modal" data-bs-target="#myModal" title="Notification Alarm" onclick="Clinknotifibtn(lsidLedall.join())">
+                <div id="amoutnotifi" class="icon icon-notifi" data-icon-label="0">
+                    <svg width="40px" height="40px" viewBox="0 0 20 30"><path fill="#707070" d="M21,19V20H3V19L5,17V11C5,7.9 7.03,5.17 10,4.29C10,4.19 10,4.1 10,4A2,2 0 0,1 12,2A2,2 0 0,1 14,4C14,4.1 14,4.19 14,4.29C16.97,5.17 19,7.9 19,11V17L21,19M14,21A2,2 0 0,1 12,23A2,2 0 0,1 10,21"></path></svg>
+                </div>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a id="btnplc" class="btn btn-success btn-space" data-bs-toggle="modal" data-bs-target="#ModalPLC" title="Master PC information" onclick="ShowListPlc()">PC</a>
+        </li>
+
+        <li class="nav-item">
+            <a id="manage" class="btn btn-primary btn-space" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">@_Name </a>
+        </li>
+
+        <li class="nav-item">
+            <form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button id="logout" type="submit" class="btn btn-danger btn-space" title="Logout" >Logout</button>
+            </form>
+        </li>
+        if (User.IsInRole("Administrator"))
+        {
+
+        }
+    }
+    else
+    {
+        <li class="nav-item btn-space">
+            <a title="Login" class="btn btn-primary" id="login" asp-area="Identity" asp-page="/Account/Login">Login</a>
+        </li>
+    }
+    <li class="nav-item">
+        @*<form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+        <button id="logout" type="submit" class="btn btn-danger btn-space">Logout</button>
+        </form>*@
+        <img class="navbar-brand" style="margin-right:0px" asp-area="" asp-controller="Home" asp-action="Index" src="~/image/logo_baoan.png" alt="Logoba" height="45px">
+    </li>
+</ul>
+
+<div class="modal" id="myModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Top Alarm all LED</h4>
+                <button id="btnnotifi" class="btn btn-primary" style="margin-left:50px" onclick="Clinknotifibtn(lsidLedall.join())">
+                    <span id="spanbtnnotifi"></span>
+                    Reload</button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body modal-body-custom">
+                <div class="tablealarmall">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>LED Name</th>
+                                <th>Alarm</th>
+                                <th>View</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dtalarmall">
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="ModalPLC">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">List Master PC</h4>
+                <button id="btloadplc" class="btn btn-primary" style="margin-left:50px" onclick="ShowListPlc()">
+                    <span id="spanbtnnotifi"></span>
+                    Reload
+                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body modal-body-custom">
+                <div class="tablealarmall">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>NAME</th>
+                                <th>Status Now</th>
+                                <th>Alarm</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dtlsplc">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+
+    let ListLed;
+
+    let Datenotifi = getCookie('datenotifi');
+
+    function Clinknotifibtn(allidled){
+        document.getElementById("btnnotifi").innerHTML = '<span class="spinner-border spinner-border-sm"></span> Loading';
+        $.post('@Url.Action("GetDataTopAlarmAll","ShowChart")', { Allidled: allidled },
+            function (input) {
+
+                let lstables = JSON.parse(input);
+
+                document.getElementById("dtalarmall").innerHTML = "";
+
+                let table = document.getElementById("dtalarmall");
+
+                let htmlinner = "";
+
+                lstables.forEach(function (rowdt) {
+
+                    let Time = new Date(Date.parse(rowdt.Time0));
+
+                    let StrAlarm = GetAlarm(rowdt.alarm);
+
+                    let Nameled = GetnameLED(rowdt.id_led);
+
+                    let classalarmrow = StrAlarm != 'None' ? 'tablerowalarm' : '';
+
+                    let htmlrowtb = '<tr> <td>' + Time.toLocaleDateString() + " " + Time.toLocaleTimeString() + '</td> <td>' + Nameled + '</td> <td class = "' + classalarmrow + '"> ' + StrAlarm + ' </td> <td> <a href="/CkHistory?IdLog=' + rowdt.id_log + '&IdLed=' + rowdt.id_led + '">View</a> </td> </tr > ';
+
+                    htmlinner += htmlrowtb;
+
+                });
+
+                table.innerHTML = htmlinner;
+
+                document.getElementById("btnnotifi").innerHTML = 'Reload';
+
+                setCookie('datenotifi', Date.now(),168);
+
+                Datenotifi = Date.now().toString();
+
+                Updcoutnotifi();
+            }
+        );
+    }
+
+
+    function GetnameLED(idled){
+        let NameLED = "NULL";
+        ListLed.forEach(led => {
+            if(idled == led.IdLed)
+            {
+                NameLED = led.NameLed;
+            }
+        });
+        return NameLED;
+    }
+
+    function GetnoteLED(idled) {
+        let NoteLED = "None";
+        ListLed.forEach(led => {
+            if (idled == led.IdLed) {
+                NoteLED = led.Note;
+            }
+        });
+        return NoteLED;
+    }
+
+    function TakeListLed(){
+        $.post('@Url.Action("GetListLeds","ShowChart")', {},
+            function (outlist) {
+                ListLed = JSON.parse(outlist);
+            }
+        );
+    }
+
+    let amoutnotifi = 0;
+
+    function Updcoutnotifi(){
+        let timeckok = new Date();
+        if (Datenotifi != "") { timeckok = new Date(Number.parseInt(Datenotifi)); }
+        else { timeckok = new Date(Date.now() - 7*24*60*60*1000)}
+
+        StatusPLCshow();
+
+        let timeckstr = timeckok.toUTCString();
+        $.post('@Url.Action("GetAlarmleft","ShowChart")', { Allidled: lsidLedall.join(), _timeckstart: timeckstr },
+            function (outputlsalarm) {
+ 
+                if (outputlsalarm!='')
+                {
+                    let topalarm = JSON.parse(outputlsalarm);
+
+                    let amnotifinow = topalarm.length > 99 ? 99 : topalarm.length;
+
+                    $('#amoutnotifi').attr('data-icon-label', amnotifinow);
+
+                    if (amnotifinow == 0) { amoutnotifi = 0; }
+                    if (amnotifinow > amoutnotifi) 
+                    {
+                        notifiwindown(topalarm[0]);
+                    }
+                    amoutnotifi = amnotifinow;
+                }
+                setTimeout(Updcoutnotifi,@Dataconfig.RefckAlarmall);
+            }
+        );
+    }
+
+    //Swith case alarm => String Alam
+    function GetAlarm(input) {
+        let StrAlarm;
+        input = input.toString();
+        if (input && input != "") {
+            switch (input) {
+                case '0':
+                    StrAlarm = 'None';
+                    break;
+                case '1':
+                    StrAlarm = 'HTemp.';
+                    break;
+                case '2':
+                    StrAlarm = 'HHumi.';
+                    break;
+                case '3':
+                    StrAlarm = 'LTemp.';
+                    break;
+                case '4':
+                    StrAlarm = 'LHumi.';
+                    break;
+                case '5':
+                    StrAlarm = 'HTemp. HHumi.';
+                    break;
+                case '6':
+                    StrAlarm = 'HTemp. LHumi.';
+                    break;
+                case '7':
+                    StrAlarm = 'LTemp. LHumi.';
+                    break;
+                case '8':
+                    StrAlarm = 'LTemp. HHumi.';
+                    break;
+                case '9':
+                    StrAlarm = 'Dis. LED';
+                    break;
+                case '10':
+                    StrAlarm = 'Dis. PLC';
+                    break;
+            }
+        }
+        else { StrAlarm = 'None'; }
+
+        return StrAlarm;
+    }
+
+    function IdledtoNameroom(idled) {
+        let idroomf;
+        ListLed.forEach(led => {
+            if (idled == led.IdLed) 
+            {
+                idroomf = led.IdRoom;
+            }
+        });
+
+        return GetnameRoom(idroomf)
+    }
+
+    function GetnameRoom(idroom){
+        let nameRoom = "None";
+        lsrooms.forEach(room => {
+            if (idroom == room.IdRoom) {
+                nameRoom = room.NameRoom;
+            }
+        });
+        return nameRoom;
+    }
+
+
+    let lsidroomshow = '-Xx-';
+    let lsroomsuser = new Array();
+    let lsrooms;
+
+    //Get list Rooms into var lsidroomshow
+    function GetListroom() {
+        $.post('@Url.Action("GetListRooms","ShowChart")', {},
+            function (input) {
+
+                lsrooms = JSON.parse(input);
+                lsidroomshow = '-Xx-';
+                lsrooms.forEach(function (room) {
+
+                    let lsuser = room.ListUser.split('|');
+                    if (lsuser.includes("@User.Identity?.Name")) {
+                        lsidroomshow += '|' + room.IdRoom;
+                        lsroomsuser.push(room);
+                    }
+                });
+                lsidroomshow += '|-Xx-'
+                setTimeout(GetlistLed, 100);
+            }
+        );
+
+    }
+
+    let lsidLedall = new Array();
+    let lsledsuser = new Array();
+    let lsleds;
+
+    //Get list Led into var lsidLedall
+    function GetlistLed() {
+        $.post('@Url.Action("GetListLeds","ShowChart")', {},
+            function (input) {
+
+                lsleds = JSON.parse(input);
+
+                lsidLedall = new Array();
+
+                lsleds.forEach(function (led) 
+                {
+                    if (lsidroomshow.includes('|'+led.IdRoom+'|')) {
+                        lsidLedall.push(led.IdLed);
+                        lsledsuser.push(led);
+                    }
+                });
+
+                Updcoutnotifi();
+            }
+        );
+    }
+
+    function getCookie(cname) {
+        var name = cname + "=";
+        var ca = document.cookie.split(';');
+        for (var i = 0; i < ca.length; i++) {
+            var c = ca[i];
+            while (c.charAt(0) == ' ') {
+                c = c.substring(1);
+            }
+            if (c.indexOf(name) == 0) {
+                return c.substring(name.length, c.length);
+            }
+        }
+        return "";
+    }
+
+    function setCookie(cname, cvalue, exhour) {
+        var d = new Date(Date.now() + exhour * 3600 * 1000);
+        var expires = "expires=" + d.toUTCString();
+        document.cookie = cname + "=" + cvalue + "; " + expires;
+    }
+
+
+    function ckactivenotifi(){
+        if (!window.Notification) {
+        }
+        // // Ngược lại trình duyệt có hỗ trợ thông báo
+        // else {
+        //     // Gửi lời mời cho phép thông báo
+        //     Notification.requestPermission(function (p) {
+        //         // Nếu không cho phép
+        //         if (p === 'denied') {
+        //             alert('You have not allow the message on the browse.');
+        //         }
+        //     });
+        // }
+    }
+
+    function notifiwindown(data){
+        var notify;
+        if (Notification.permission != 'default') 
+        {
+            notify = new Notification(
+                'ALARM: ' + GetAlarm(data.alarm) + ' - Name LED: ' + GetnameLED(data.id_led),
+                {
+                    body: 'Click on the notification to see details.', // Nội dung thông báo
+                    icon: '/image/Alarm1.png', // Hình ảnh
+                    tag: 'CkHistory?IdLog=' + data.id_log + '&IdLed=' + data.id_led // Đường dẫn
+                }
+            );
+            // Thực hiện khi nhấp vào thông báo
+            notify.onclick = function () {
+                window.open(this.tag); // Di chuyển đến trang cho url = tag
+            }
+        }
+    }
+
+    function StatusPLCshow() {
+        $.post('@Url.Action("Getstatusplcs","ShowChart")', {},
+            function (input) {
+                let btnplc = document.getElementById("btnplc");
+                if (input != "0") {
+                    btnplc.classList.remove("btn-success");
+                    btnplc.classList.add("btnplcalarm");
+                }
+                else {
+                    btnplc.classList.add("btn-success");
+                    btnplc.classList.remove("btnplcalarm");
+                }
+            }
+        );
+    }
+
+    function ShowListPlc() {
+
+        document.getElementById("btloadplc").innerHTML = '<span class="spinner-border spinner-border-sm"></span> Loading';
+
+        $.post('@Url.Action("Getlistplcs","ShowChart")', {},
+            function (input) {
+
+                let table = document.getElementById("dtlsplc");
+
+                let lstables = JSON.parse(input);
+
+                table.innerHTML = "";
+
+                let htmlinner = "";
+
+                lstables.forEach(function (rowdt) {
+
+                    let Nameplc = (rowdt.NamePlc != null && rowdt.NamePlc != "") ? rowdt.NamePlc : "PLC" + rowdt.IdPlc;
+
+                    let classalarmrow = rowdt.Alarm != false ? 'tablerowalarm' : 'tablerowok';
+
+                    let Stsplc;
+
+                    if (rowdt.StatusNow != true) {
+                        Stsplc = "Connected";
+                    }
+                    else if (rowdt.Alarm != true) {
+                        Stsplc = "Wait Connect";
+                    }
+                    else Stsplc = "Disconnect";
+
+                    let classnowrow = rowdt.StatusNow != false ? 'tablerowalarm' : 'tablerowok';
+
+                    let htmlrowtb = '<tr> <td>' + rowdt.IdPlc + '</td> <td>' + Nameplc + '</td> <td class = "' + classnowrow + '"> ' + Stsplc + '</td> </td> <td class = "' + classalarmrow + '"> ' + rowdt.Alarm + '</td> </tr >';
+
+                    htmlinner += htmlrowtb;
+
+                });
+
+                table.innerHTML = htmlinner;
+
+                document.getElementById("btloadplc").innerHTML = 'Reload';
+            }
+        );
+    }
+
+    TakeListLed();
+    GetListroom();
+    ckactivenotifi();
+
+</script>

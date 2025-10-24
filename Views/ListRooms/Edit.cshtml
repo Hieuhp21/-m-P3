@@ -1,0 +1,131 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using WEB_SHOW_LED.Data
+
+@model WEB_SHOW_LED.Models.Entities.ListRoom
+
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    ViewData["Title"] = "Edit Area";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <header class="header">
+            <h3>EDIT AREA</h3>
+        </header>
+        <hr />
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IdRoom" />
+            <div class="form-group">
+                <label asp-for="IdRoom" class="control-label">IdArea</label>
+                <input asp-for="IdRoom" disabled class="form-control" />
+                <span asp-validation-for="IdRoom" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NameRoom" class="control-label">Name Area</label>
+                <input asp-for="NameRoom" class="form-control" />
+                <span asp-validation-for="NameRoom" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ListUser" class="control-label"></label>
+                <ul id="ListUser" class="list-group"></ul>
+                <input type="hidden" asp-for="ListUser" id="ListUserHidden" />
+                <div class="row" style="margin-block:5px">
+                    <span class="col-1" style="padding-block:5px;margin-block:5px">User:</span>
+                    <select class="col-6" style="padding-block:5px;margin-block:5px" id="cboxuser">
+                        @foreach (var Username in UserManager.Users)
+                        {
+                            <option value="@Username.UserName">@Username.UserName</option>
+                        }
+                    </select>
+                    <button type="button" class="col btn btn-info btn-space animation" style="margin-block:5px" onclick="AddUser()"> ADD </button>
+                    <button type="button" class="col btn btn-danger animation" style="margin-block:5px; margin-right:5px" onclick="DeleteUser()"> DELETE </button>
+                    <button type="button" class="col btn btn-danger animation" style="margin-block:5px; margin-right:12px" onclick="EditManual()"> EDIT </button>
+                </div>
+                <span asp-validation-for="ListUser" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Floor" class="control-label"></label>
+                <input asp-for="Floor" class="form-control" />
+                <span asp-validation-for="Floor" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Note" class="control-label"></label>
+                <input asp-for="Note" class="form-control" />
+                <span asp-validation-for="Note" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary btn-create animation" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index" class="btn animation btn-back">Back to List</a>
+</div>
+
+<script>
+    const start = function CheckUser() {
+        let listuser = '@Model.ListUser'.split('|');
+        let ul = document.getElementById("ListUser");
+        ul.innerHTML = ""; // Clear existing list items
+
+        listuser.forEach(function (user) {
+            if (user.trim() !== "") {
+                let li = document.createElement("li");
+                li.className = "list-group-item";
+                li.textContent = user;
+                ul.appendChild(li);
+            }
+        });
+        updateHiddenInput();
+    }
+
+    function AddUser() {
+        let ul = document.getElementById("ListUser");
+        let useradd = document.getElementById("cboxuser").value;
+        let existingUsers = Array.from(ul.getElementsByTagName("li")).map(li => li.textContent);
+
+        if (existingUsers.indexOf(useradd) == -1) {
+            let li = document.createElement("li");
+            li.className = "list-group-item";
+            li.textContent = useradd;
+            ul.appendChild(li);
+            updateHiddenInput();
+        } else {
+            alert("User already!");
+        }
+    }
+
+    function DeleteUser() {
+        let ul = document.getElementById("ListUser");
+        let useradd = document.getElementById("cboxuser").value;
+        let items = ul.getElementsByTagName("li");
+
+        for (let i = 0; i < items.length; i++) {
+            if (items[i].textContent === useradd) {
+                ul.removeChild(items[i]);
+                updateHiddenInput();
+                break;
+            }
+        }
+    }
+
+    function EditManual() {
+        alert("EditManual function called");
+        // Implement your manual edit logic here
+    }
+
+    function updateHiddenInput() {
+        let ul = document.getElementById("ListUser");
+        let items = ul.getElementsByTagName("li");
+        let users = Array.from(items).map(li => li.textContent).join('|');
+        document.getElementById("ListUserHidden").value = users;
+    }
+
+    start();
+</script>

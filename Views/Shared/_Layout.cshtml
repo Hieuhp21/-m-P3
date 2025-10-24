@@ -1,0 +1,93 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using WEB_SHOW_LED.Data
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WEB_SHOW_LED</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WEB_SHOW_LED.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                @*<a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">WEB_SHOW_LED</a>*@
+                <img class="navbar-brand" src="~/image/LG_Electronics_logo.png" alt="Logo" height="45px" onclick="window.location = '@Url.Action("Index","Home")'">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+
+                    <ul class="navbar-nav flex-grow-1">
+                        @if(User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="item-nav nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Layout View</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="item-nav nav-link text-dark" asp-area="" asp-controller="ShowChart" asp-action="Index">List View</a>
+                            </li>
+
+                            @if (User.IsInRole("Administrator"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark item-nav" asp-area="" asp-controller="ListRooms" asp-action="Index">List Room</a>
+                                </li>
+                                
+                            }
+                            <li class="nav-item">
+                                <a class="nav-link text-dark item-nav" asp-area="" asp-controller="CkHistory" asp-action="Index">History</a>
+                            </li>
+                            
+                            @if (User.IsInRole("Administrator"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark item-nav" asp-area="" asp-controller="ListLeds" asp-action="Index">List LED</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark item-nav" asp-area="" asp-controller="User" asp-action="Index">Users</a>
+                                </li>
+                            }
+
+                        }
+                    </ul>
+                </div>
+                <partial name="_LoginPartial" />
+            </div>
+        </nav>
+    </header>
+    <div>
+        <main style="margin-right:50px;margin-left:50px" role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div style="margin-left:50px">
+            &copy; 2023 - BY BAOANAUTOMATION
+        </div>
+    </footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+<script>
+    
+</script>

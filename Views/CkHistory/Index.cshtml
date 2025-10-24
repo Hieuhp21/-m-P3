@@ -1,0 +1,962 @@
+﻿@model WEB_SHOW_LED.Dataconfig;
+@{
+    Dataconfig dataconfig = ViewBag.Dataconfig;
+    string IDLED = ViewBag.IdLed ;
+    string IDLOG = ViewBag.IdLog ;
+}
+
+
+
+<head>
+    <link rel="stylesheet" href="~/css/showchart.css" />
+    <script src="~/lib/chart/chart.js"></script>
+    <script src="~/lib/chart/luxon.js"></script>
+    <script src="~/lib/chart/chartjs-adapter-date-fns.js"></script>
+    <script src="~/lib/chart/chartjs-adapter-luxon.js"></script>
+    <script src="~/lib/chart/chart-plugin.js"></script>
+    <script src="~/lib/chart/chartjs-plugin-annotation.min.js"></script>
+    <script src="~/lib/chart/hammerjs.js"></script>
+    <script src="~/lib/chart/chartjs-plugin-zoom.min.js"></script>
+</head>
+
+<div class="container1">
+
+    <div class="left1">
+        <div style="margin-bottom:5px">
+            @*<span>Select Area:</span>
+            <select class="input" name=" bell" id="cblsrooms" style="flex: 1;" onchange="updatelistLed(this.value)">
+
+            <option value="all">All Rooms</option>
+
+            </select>*@
+            <div style="font-weight:700;color:seagreen;font-size:32px;text-align:center">Check history of temperature and humidity</div>
+        </div>
+
+        <div id="panelck" class="left-ckhistory Blockborder">
+            <div style="font-weight:700;color:blue;font-size:26px;text-align:center;margin:10px"> TOOL SEARCH HISTORY TIME </div>
+            <div class="row">
+                <div class="col-4">
+                    <div style="margin-top:40px" class="row">
+                        <span class="col-5">Select Area</span>
+                        <select id="cblsrooms" class="input col-7" name=" bell" onchange="UpLEDincbLED(this.value)">
+                            <option value="all">All Rooms</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-top:40px" class="row">
+                        <span class="col-5">Select LED</span>
+                        <select id="cblsleds" class="input col-7" onchange="">
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div style="margin-top:40px;margin-left:20px" class="row">
+                        <span class="col-4">Time Begin</span>
+                        <input id="timebegin" class="input col-7" style="width: 210px" type="datetime-local">
+                    </div>
+                    <div style="margin-top:40px;margin-left:20px" class="row">
+                        <span class="col-4">Time End</span>
+                        <input id="timeend" class="input col-7" style="width: 210px" type="datetime-local">
+                    </div>
+                </div>
+
+                <div class="col-2" style="margin-top:40px">
+                    <button id="btnsearch" style="height:100px; width:84px" class="btn btn-primary" onclick="btnSearch()">Search</button>
+                </div>
+
+            </div>
+
+
+        </div>
+        <div class="left-his-infor Blockborder">
+            <div class="row">
+                <div class="col-6">
+                    <p class="left-his-infor-title">INFORMATION</p>
+                    <div class="left-his-status-title">
+                        <span style="font-size: 28px; font-weight:600">Status:</span>
+                        <span id="StatusLed" class="Statusled">Normal</span>
+                    </div>
+                    <div class="IfmRoom">
+                        <span>Time Alarm : </span> <span id="Timealarm">. . .</span>
+                    </div>
+                    <div class="IfmRoom">
+                        <span>Name : </span> <span id="NameLEDshow">. . .</span>
+                    </div>
+                    <div class="IfmRoom">
+                        <span>Room : </span> <span id="NameRoomshow">. . .</span>
+                    </div>
+                    <div class="IfmRoom">
+                        <span>Note : </span> <span id="NoteLedshow">. . .</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <table class="table">
+                        <tr>
+                            <th class="colortemp" style="font-size: 24px; font-weight:600">
+                                Avg. Temp.
+                            </th>
+                            <th class="colortemp" id="avgTempLed" style="font-size: 28px">
+                                . . .
+                            </th>
+                            <th class="colortemp" style="font-size: 28px; font-weight:600">
+                                °C
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="font-size: 24px; font-weight:600; color: blue">
+                                Avg. Humi.
+                            </th>
+                            <th id="avgHumiLed" style="font-size: 28px;  color: blue">
+                                . . .
+                            </th>
+                            <th style="font-size: 28px; font-weight:600; color: blue">
+                                %
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="font-size: 16px">
+                                Temp. range
+                            </th>
+                            <th id="rangetemp" style="font-size: 16px;">
+                                . . .
+                            </th>
+                            <th style="font-size: 16px">
+                                °C
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="font-size: 16px">
+                                Humi. range
+                            </th>
+                            <th id="rangehumi" style="font-size: 16px;">
+                                . . .
+                            </th>
+                            <th style="font-size: 16px">
+                                %
+                            </th>
+                        </tr>
+                    </table>
+                    <div class="d-grid gap-1">
+                        @if (User.IsInRole("Administrator"))
+                        {
+                            <button type="button" id="btnEditled" class="btn btn-outline-primary" style="margin:auto" onclick="btnEditClick()">Edit LED</button>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top:20px">
+                <div style="display: flex">
+                    <h3>Alarm Note</h3>
+                    <button style="margin-left:140px" class="btn btn-success" onclick="btnsavenote()"> SAVE </button>
+                </div>
+
+                <textarea id="txtnoteAlarm" class="savedalarm" style="font-size:14px; padding:6px; margin-top:10px; resize:none" rows="7" cols="50" onchange="txtalchage()" "></textarea>
+                <button class="btn btnExport" onclick="OpenExport()"></button>
+                
+            </div>
+        </div>
+    </div>
+    <div class="right1">
+        <div class="right-chart Blockborder">
+            <div id="chartReport">
+                <p class="right-infor-title" id="Titlechart">Title chart</p>
+                <canvas class="MyChart" id="myChart"></canvas>
+            </div>
+        </div>
+        <div class="right-down Blockborder">
+            <p class="right-infor-title" id="hisdata">History Data</p>
+            <div class="row" style="height:100%; margin-top:-43px">
+                <div class="col-5 tablealarm">
+                    <table class="table table-striped" id="tablealarm">
+                        <thead>
+                            <tr>
+                                <th colspan="3" class="titletable">Top Alarm
+                                    <button class="btn btnExporttable" onclick="Exporttableclick('tablealarm')"></button>
+                                </th>
+                                
+                            </tr>
+                            <tr>
+                                <th>Time</th>
+                                <th>Alarm</th>
+                                <th>View</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dttopalarm">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-7 tableshow">
+                    <table class="table table-striped" id="tabledatashow">
+                        <thead>
+                            <tr>
+                                <th colspan="7" class="titletable">Top History Data of selected Led
+                                    <button class="btn btnExporttable" onclick="Exporttableclick('tabledatashow')"></button>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th>ID</th>
+                                <th>Time</th>
+                                <th>Temp.</th>
+                                <th>RangeT.</th>
+                                <th>Humi.</th>
+                                <th>RangeH.</th>
+                                <th>Alarm</th>
+                            </tr>
+                        </thead>
+                        <tbody id="datatableshow">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+        
+
+
+<div class="jumbotron text-center" style="margin-bottom:0"></div>
+
+<script>
+
+
+    let myChart;
+
+    function CreateNewChart(idled, idlog, alarm = true) {
+
+        let zoomOptions = {
+            limits: {
+                x: { min: 10000, max: 100000, minRange: 360000 }
+            },
+            pan: {
+                enabled: true,
+                mode: 'x',
+            },
+            zoom: {
+                wheel: {
+                    enabled: true,
+                },
+                pinch: {
+                    enabled: true,
+                },
+                mode: 'x',
+            }
+        };
+        
+        let config = {
+            type: 'line',
+            data: {
+                labels : [],
+                datasets: [
+                    {
+                        label: 'Temperature',
+                        borderColor: 'darkorange',
+                        cubicInterpolationMode: 'monotone',
+                        data: [],
+                        yAxisID: 'yt'
+
+                    },
+                    {
+                        label: 'Humidity',
+                        borderColor: 'blue',
+                        cubicInterpolationMode: 'monotone',
+                        data: [],
+                        yAxisID: 'yh'
+                    }
+                ]
+            },
+            options: {
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                    axis: 'x'
+                },
+                plugins: {
+                    zoom: zoomOptions,
+                    title: {
+                        display: true,
+                        text: 'Temperature and Humidity in P2'
+                    },
+                    font: {
+                        size: 14,
+                        weight: 900
+                    },
+                    legend: {
+                        onClick: Legendclick,
+                        labels: {
+                            font: {
+                                size: 13,
+                                weight: 700
+                            }
+                        }
+                    },
+                    annotation: {
+                        annotations: {
+                            HTemp: {
+                                type: 'line',
+                                borderColor: 'rgba(222, 0, 0, 0.8)',
+                                borderWidth: 1,
+                                borderDash: [6, 6],
+                                borderDashOffset: 0,
+                                scaleID: 'yt',
+                                value: 20,
+                                label: {
+                                    position: 'start',
+                                    backgroundColor: 'rgba(200, 102, 102, 0.5)',
+                                    content: 'H-Temp.',
+                                    display: true,
+                                }
+                            },
+
+                            LTemp: {
+                                type: 'line',
+                                borderColor: 'rgba(222, 0, 0, 0.8)',
+                                borderWidth: 1,
+                                borderDash: [6, 6],
+                                borderDashOffset: 0,
+                                scaleID: 'yt',
+                                value: 15,
+                                label: {
+                                    position: 'start',
+                                    backgroundColor: 'rgba(200, 102, 102, 0.5)',
+                                    content: 'L-Temp.',
+                                    display: true,
+                                }
+                            },
+
+                            HHumi: {
+                                type: 'line',
+                                borderColor: 'rgba(0, 0, 255, 0.8)',
+                                borderWidth: 1,
+                                borderDash: [6, 6],
+                                borderDashOffset: 0,
+                                scaleID: 'yh',
+                                value: 75,
+                                label: {
+                                    position: 'end',
+                                    backgroundColor: 'rgba(102, 102, 200, 0.5)',
+                                    content: 'H-Humi.',
+                                    display: true,
+                                }
+                            },
+
+                            LHumi: {
+                                type: 'line',
+                                borderColor: 'rgba(0, 0, 255, 0.8)',
+                                borderWidth: 1,
+                                borderDash: [6, 6],
+                                borderDashOffset: 0,
+                                scaleID: 'yh',
+                                value: 60,
+                                label: {
+                                    position: 'end',
+                                    backgroundColor: 'rgba(102, 102, 200, 0.5)',
+                                    content: 'L-Humi.',
+                                    display: true,
+                                }
+                            }
+                        }
+                    }
+
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Time',
+                            font: {
+                                size: 13,
+                                weight: 600
+                            }
+                        },
+                        type: 'time',
+                        ticks: {
+                            font: {
+                                size: 13,
+                                weight: 600
+                            }
+                        },
+                    },
+                    yt: {
+                        ticks: {
+                            font: {
+                                size: 13,
+                                weight: 600
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Temperature(°C)',
+                            font: {
+                                size: 13,
+                                weight: 600
+                            }
+                        },
+                        display: true,
+                        position: 'left',
+                        suggestedMin: @dataconfig.XTempMin,
+                        suggestedMax: @dataconfig.XTempMax
+                                //beginAtZero: true,
+                            },
+                    yh: {
+                        ticks: {
+                            font: {
+                                size: 13,
+                                weight: 600
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Humidity(%)',
+                            font: {
+                                size: 13,
+                                weight: 600
+                            }
+                        },
+                        display: true,
+                        position: 'right',
+                        suggestedMin: @dataconfig.XHumiMin,
+                        suggestedMax: @dataconfig.XHumiMax,
+                        //beginAtZero: true,
+
+                        // grid line settings
+                        grid: {
+                            drawOnChartArea: false, // only want the grid lines for one axis to show up
+                        },
+                    }
+                }
+            }
+        };
+
+        //myChart.clear();
+        if (myChart) { myChart.destroy(); }
+        //document.querySelector("#chartReport").innerHTML = '<canvas id="myChart"></canvas>';
+        run = true;
+
+        myChart = new Chart(document.getElementById('myChart'), config);
+
+        if(alarm){ UpdChartAlarm(idled, myChart, idlog);}
+        else{}
+    }
+
+    let timeckbf = Date.now();
+    let hideLimitT = false;
+    let hideLimitH = false;
+
+    function Legendclick(e, legendItem, legend) {
+        const index = legendItem.datasetIndex;
+        const ci = legend.chart;
+        if (ci.isDatasetVisible(index)) {
+            ci.hide(index);
+            legendItem.hidden = true;
+        } else {
+            ci.show(index);
+            legendItem.hidden = false;
+        }
+
+        let timespan = Date.now() - timeckbf;
+
+        if (timespan <= 500) {
+            if (index == 0) { hideLimitT = !hideLimitT; }
+            if (index == 1) { hideLimitH = !hideLimitH; }
+        }
+        timeckbf = Date.now();
+
+        let lines = myChart.options.plugins.annotation.annotations;
+
+        // Hide/Show Limit Tmep-Humi
+        if (index == 0) {
+            if (!hideLimitT) { lines.HTemp.display = lines.LTemp.display = !legendItem.hidden; }
+            else { lines.HTemp.display = lines.LTemp.display = false; }
+        }
+        else
+            if (index == 1) {
+                if (!hideLimitH) { lines.HHumi.display = lines.LHumi.display = !legendItem.hidden; }
+                else { lines.HHumi.display = lines.LHumi.display = false; }
+            }
+
+        myChart.update();
+    }
+
+    let IDLOGNOW;
+    let Timebefor;
+    // Update Data Alarm into Chart of idLed
+    function UpdChartAlarm(idled, chart, idlog) {
+        $.post('@Url.Action("GetDataIdlog","CkHistory")', { _idled: idled, _idlog: idlog },
+            function (input) {
+
+                IDLOGNOW = idlog;
+
+                if (input != "[]" && input != "") {
+                    var listdata = JSON.parse(input);
+
+                    let Totaltemp = 0;
+                    let Totalhumi = 0;
+                    let indextotal = 0;
+                    let datamid;
+
+                    document.getElementById("datatableshow").innerHTML = "";
+
+                    let table = document.getElementById("datatableshow");
+
+                    let htmlinner = "";
+
+                    for (let i = 0; i < listdata.length;i++)
+                    {
+                        let data = listdata[i];
+                        
+                        if (data.id_log == idlog)
+                        {
+                            datamid = data;
+                        }
+
+                        if (data.Time0 != Timebefor) {
+                            chart.data.datasets[0].data.push({
+                                x: Date.parse(data.Time0),
+                                y: data.Temp
+                            });
+
+                            chart.data.datasets[1].data.push({
+                                x: Date.parse(data.Time0),
+                                y: data.Humi
+                            });
+
+                            //upstatusled(data.alarm);
+
+                            Totaltemp += Number.parseFloat(data.Temp);
+                            Totalhumi += Number.parseFloat(data.Humi);
+
+                            Timebefor = data.Time0;
+                            indextotal++;
+
+                            // Show Table Data
+
+                            let Time = new Date(Date.parse(data.Time0));
+
+                            let StrAlarm = GetAlarm(data.alarm);
+
+                            let classalarmrow = StrAlarm != 'None' ? 'tablerowalarm' : '';
+
+                            let htmlrowtb = '<tr> <td>' + (listdata.length - indextotal + 1) + '</td> <td>' + Time.toLocaleDateString() + " " + Time.toLocaleTimeString() + '</td> <td>' + data.Temp + '°C </td> <td>' + data.min_temp + '~' + data.max_temp + '°C' + '</td> <td>' + data.Humi + '%</td > <td>' + data.min_humi + '~' + data.max_humi + '%' + '</td > <td class = "' + classalarmrow + '"> ' + StrAlarm + ' </td> </tr > ';
+
+                            htmlinner = htmlrowtb + htmlinner;
+
+                        }
+                    }
+
+                    table.innerHTML = htmlinner;
+
+                    Totaltemp = roundToTwo(Totaltemp / indextotal);
+                    Totalhumi = roundToTwo(Totalhumi / indextotal);
+
+                    document.getElementById("avgTempLed").textContent = Totaltemp;
+                    document.getElementById("avgHumiLed").textContent = Totalhumi;
+
+                    upstatusled(datamid.alarm);
+
+                    //Update line Limit
+                    let lines = chart.options.plugins.annotation.annotations;
+                    lines.LTemp.value = datamid.min_temp;
+                    lines.HTemp.value = datamid.max_temp;
+                    lines.LHumi.value = datamid.min_humi;
+                    lines.HHumi.value = datamid.max_humi;
+
+                    let timebegin = listdata[0].Time0;
+                    let timeend = listdata[listdata.length - 1].Time0;
+
+                    let limitx = chart.options.plugins.zoom.limits.x;
+                    limitx.min = Date.parse(timebegin);
+                    limitx.max = Date.parse(timeend);
+                    limitx.minRange = @dataconfig.LimitchartHis;
+
+                    updatetopalarm(idled, timebegin, timeend);
+
+                    document.getElementById("rangetemp").textContent = datamid.min_temp + " ~ " + datamid.max_temp;
+                    document.getElementById("rangehumi").textContent = datamid.min_humi + " ~ " + datamid.max_humi;
+                    document.getElementById("Timealarm").textContent = new Date(Date.parse(datamid.Time0)).toLocaleString();
+                    document.getElementById("NameLEDshow").textContent = GetnameLED(idled);
+                    document.getElementById("Titlechart").textContent = 'Check Alarm';
+                    document.getElementById("NoteLedshow").textContent = GetnoteLED(idled);
+
+                    //show name Room
+                    let nameroomz = IdledtoNameroom(datamid.id_led);
+                    document.getElementById("NameRoomshow").textContent = nameroomz ? nameroomz : ('ID Room:' + datamid.id_room);
+
+                    idLednow = datamid.id_led;
+
+                    document.getElementById("txtnoteAlarm").textContent = datamid.note ? datamid.note : "";
+
+                    //Show Note Alarm
+                    //document.getElementById("txtnoteAlarm").textContent = datamid.
+
+                    chart.update();
+                }
+            });
+    }
+
+    // Function round
+    function roundToTwo(num) {
+        return +(Math.round(num + "e+1") + "e-1");
+    }
+
+    //Load top alarm in Time select
+    function updatetopalarm(idled,timebegin,timeend) {
+        $.post('@Url.Action("GetTopalarminTime","CkHistory")', { idled: idled, timebegin: timebegin, timeend: timeend },
+            function (input) {
+
+                let lstables = JSON.parse(input);
+
+                document.getElementById("dttopalarm").innerHTML = "";
+
+                let table = document.getElementById("dttopalarm");
+
+                let htmlinner = "";
+
+                lstables.forEach(function (data) {
+
+                    let Time = new Date(Date.parse(data.Time0));
+
+                    let StrAlarm = GetAlarm(data.alarm);
+
+                    let classalarmrow = StrAlarm != 'None' ? 'tablerowalarm' : '';
+
+                    let htmlrowtb = '<tr> <td>' + Time.toLocaleDateString() + " " + Time.toLocaleTimeString() + '</td> <td class = "' + classalarmrow + '"> ' + StrAlarm + ' </td> <td> <a href="/CkHistory?IdLog=' + data.id_log + '&IdLed=' + data.id_led + '">View</a> </td> </tr > ';
+
+                    htmlinner += htmlrowtb;
+
+                });
+
+                table.innerHTML = htmlinner;
+            }
+        );
+    }
+
+
+    let idLednow = '-1';
+    //Event Click btn Edit Led
+    function btnEditClick() {
+        if (idLednow != '-1') {
+            let _link = '@Url.Action("Edit","ListLeds")';
+            _link += "/" + idLednow;
+            window.location = _link;
+        }
+    }
+
+
+    //Update Status LED Information
+    function upstatusled(alarm) {
+        let Txtsts = document.getElementById("StatusLed");
+        if(alarm == 'No')
+        {
+            Txtsts.textContent = 'HISTORY';
+            Txtsts.classList.remove("coloralarm");
+            Txtsts.classList.add("colornormal");
+        }
+        else
+        {
+            let Statusled = GetAlarm(alarm);
+            if (Statusled == 'None') {
+                Txtsts.textContent = 'NORMAL';
+                Txtsts.classList.remove("coloralarm");
+                Txtsts.classList.add("colornormal");
+
+            }
+            else {
+                Txtsts.textContent = Statusled;
+                Txtsts.classList.add("coloralarm");
+                Txtsts.classList.remove("colornormal");
+            }
+        }
+        
+    }
+
+
+    //Updata cobox ListRoom
+    function updatecblisroom(){
+
+        let cboclsrom = document.getElementById("cblsrooms");
+
+        lsroomsuser.forEach(function (room) {
+
+            let option = document.createElement("option");
+            option.text = room.NameRoom ? room.NameRoom : ('ID Room:' + room.IdRoom);
+            option.value = room.IdRoom;
+            cboclsrom.add(option);
+        });
+        
+    }
+
+
+    //Event choose Cobox Room
+    function UpLEDincbLED(IdRoom){
+
+        let cblsleds = document.getElementById("cblsleds");
+        cblsleds.innerHTML = "";
+        lsledsuser.forEach(function (led) {
+            if (led.IdRoom == IdRoom || IdRoom == 'all') {
+                let option = document.createElement("option");
+                option.text = led.NameLed ? led.NameLed : ('LED Name:' + led.IdLed);
+                option.value = led.IdLed;
+                cblsleds.add(option);
+            }
+        });
+        
+    }
+
+    //Event Click btn Search
+    function btnSearch(){
+        let timebegin = document.getElementById('timebegin').value;
+        let timeend = document.getElementById('timeend').value;
+        let idled = document.getElementById('cblsleds').value;
+
+        CreateNewChart(idled, 99, false);
+
+        UpdChartSearch(idled,myChart,timebegin,timeend);
+    }
+
+
+    let Lsdataalarm = new Array();
+    // Update Data Search into Chart of idLed
+    function UpdChartSearch(idled, chart, timebegin, timeend) {
+        $.post('@Url.Action("GetdataminTime","CkHistory")', { idled: idled, timebegin: timebegin, timeend: timeend },
+            function (input) {
+
+                IDLOGNOW = null;
+
+                if (input != "[]" && input != "") {
+                    var listdata = JSON.parse(input);
+
+                    let Totaltemp = 0;
+                    let Totalhumi = 0;
+                    let indextotal = 0;
+                    let datafirst;
+
+                    Lsdataalarm = new Array();
+
+                    document.getElementById("datatableshow").innerHTML = "";
+
+                    let indexshow = 0;
+
+                    let table = document.getElementById("datatableshow");
+
+                    let htmlinner = "";
+
+                    for (let i = 0; i < listdata.length; i++) {
+
+                        let data = listdata[i];
+
+                        if (i == 0) { datafirst = data; }
+
+                        if (data.alarm != '0' && data.alarm != null && data.alarm != "") {
+                            Lsdataalarm.push(data);
+                        }
+
+                        if (data.Time0 != Timebefor) {
+                            chart.data.datasets[0].data.push({
+                                x: Date.parse(data.Time0),
+                                y: data.Temp
+                            });
+
+                            chart.data.datasets[1].data.push({
+                                x: Date.parse(data.Time0),
+                                y: data.Humi
+                            });
+
+                            //upstatusled(data.alarm);
+
+                            Totaltemp += Number.parseFloat(data.Temp);
+                            Totalhumi += Number.parseFloat(data.Humi);
+
+                            Timebefor = data.Time0;
+                            indextotal++;
+
+                            // Show Table Data
+
+                            let Time = new Date(Date.parse(data.Time0));
+
+                            let StrAlarm = GetAlarm(data.alarm);
+
+                            let classalarmrow = StrAlarm != 'None' ? 'tablerowalarm' : '';
+
+                            let htmlrowtb = '<tr> <td>' + (listdata.length - indextotal + 1) + '</td> <td>' + Time.toLocaleDateString() + " " + Time.toLocaleTimeString() + '</td> <td>' + data.Temp + '°C </td> <td>' + data.min_temp + '~' + data.max_temp + '°C' + '</td> <td>' + data.Humi + '%</td > <td>' + data.min_humi + '~' + data.max_humi + '%' + '</td > <td class = "' + classalarmrow + '"> ' + StrAlarm + ' </td> </tr > ';
+
+                            htmlinner = htmlrowtb + htmlinner;
+
+                        }
+                    }
+
+                    table.innerHTML = htmlinner;
+
+                    Totaltemp = roundToTwo(Totaltemp / indextotal);
+                    Totalhumi = roundToTwo(Totalhumi / indextotal);
+
+                    document.getElementById("avgTempLed").textContent = Totaltemp;
+                    document.getElementById("avgHumiLed").textContent = Totalhumi;
+
+                    upstatusled('No');
+
+                    //Update line Limit
+                    let lines = chart.options.plugins.annotation.annotations;
+                    lines.LTemp.value = datafirst?.min_temp;
+                    lines.HTemp.value = datafirst?.max_temp;
+                    lines.LHumi.value = datafirst?.min_humi;
+                    lines.HHumi.value = datafirst?.max_humi;
+
+                    let limitx = chart.options.plugins.zoom.limits.x;
+                    limitx.min = Date.parse(timebegin);
+                    limitx.max = Date.parse(timeend);
+                    limitx.minRange = @dataconfig.LimitchartHis;
+
+                    document.getElementById("rangetemp").textContent = datafirst.min_temp + " ~ " + datafirst.max_temp;
+                    document.getElementById("rangehumi").textContent = datafirst.min_humi + " ~ " + datafirst.max_humi;
+                    document.getElementById("Timealarm").textContent = Lsdataalarm.length>0 ? ('First: ' + new Date(Date.parse(Lsdataalarm[0].Time0)).toLocaleString()) : 'None';
+                    document.getElementById("NameLEDshow").textContent = GetnameLED(idled);
+                    document.getElementById("Titlechart").textContent = 'Check Alarm';
+                    document.getElementById("NoteLedshow").textContent = GetnoteLED(idled);
+
+                    //show name Room
+                    let nameroomz = IdledtoNameroom(datafirst.id_led);
+                    document.getElementById("NameRoomshow").textContent = nameroomz ? nameroomz : ('ID Room:' + datafirst.id_room);
+
+                    idLednow = datafirst.id_led;
+
+                    chart.update();
+                }
+            }
+        );
+
+        $.post('@Url.Action("GetTopalarminTime","CkHistory")', { idled: idled, timebegin: timebegin, timeend: timeend },
+            function (input) {
+
+                if (input != "[]" && input != "") {
+                    var listdata = JSON.parse(input);
+
+                    document.getElementById("dttopalarm").innerHTML = "";
+
+                    let table2 = document.getElementById("dttopalarm");
+
+                    let htmlinner2 = "";
+
+                    listdata.forEach(function (data) {
+
+                        let Time = new Date(Date.parse(data.Time0));
+
+                        let StrAlarm = GetAlarm(data.alarm);
+
+                        let classalarmrow = StrAlarm != 'None' ? 'tablerowalarm' : '';
+
+                        let htmlrowtb = '<tr> <td>' + Time.toLocaleDateString() + " " + Time.toLocaleTimeString() + '</td> <td class = "' + classalarmrow + '"> ' + StrAlarm + ' </td> <td> <a href="/CkHistory?IdLog=' + data.id_log + '&IdLed=' + data.id_led + '">View</a> </td> </tr > ';
+
+                        htmlinner2 += htmlrowtb;
+
+                    });
+
+                    table2.innerHTML = htmlinner2;
+
+                }
+            }
+        );
+    }
+
+    //Event Click Btn Save Note alarm
+    function btnsavenote(){
+        if (IDLOGNOW != null) 
+        {
+            let txtal2 = document.getElementById("txtnoteAlarm");
+            let txtal = txtal2.value;
+            $.post('@Url.Action("UpNoteAlarm","CkHistory")', { Idlog: IDLOGNOW, txtAlarm: txtal },
+                function (input) 
+                {
+                    alert(input);
+                    if (input == 'Done Saved!') { document.getElementById("txtnoteAlarm").classList.add('savedalarm'); }
+                }
+            );
+        }
+        else { alert('Alarm is not selected!'); }
+    }
+
+    
+    function Exporttableclick(idtable) {
+        let name = document.getElementById("NameLEDshow").textContent;
+        let Kind = document.getElementById("StatusLed").textContent;
+        if (name != ". . .") {
+            if (Kind == "HISTORY") {
+                name = idtable + " " + name + " " + Kind + " From " + (document.getElementById('timebegin').value).toLocaleString() + " To " + (document.getElementById('timeend').value).toLocaleString();
+            }
+            else {
+                name = idtable + " " + name + " " + "Alarm: " + Kind + " At Time: " + document.getElementById('Timealarm').textContent;
+            }
+
+            Tabletocsv(idtable, ',', name);
+        }
+    }
+
+
+    function Tabletocsv(table_id, separator = ',', name = table_id) {
+        // Select rows from table_id
+        var rows = document.querySelectorAll('table#' + table_id + ' tr');
+        // Construct csv
+        var csv = [];
+        for (var i = 0; i < rows.length; i++) {
+            var row = [], cols = rows[i].querySelectorAll('td, th');
+            for (var j = 0; j < cols.length; j++) {
+
+                var data = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, '').replace(/(\s\s)/gm, ' ')
+
+                data = data.replace(/"/g, '""');
+
+                row.push('"' + data + '"');
+            }
+            csv.push(row.join(separator));
+        }
+        var csv_string = csv.join('\n');
+
+        var filename = 'export_' + name + '.csv';
+        var link = document.createElement('a');
+        link.style.display = 'none';
+        link.setAttribute('target', '_blank');
+        link.setAttribute('href', 'data:text/csv;charset=utf-8,%EF%BB%BF' + encodeURIComponent(csv_string));
+        link.setAttribute('download', filename);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+
+    function OpenExport() {
+        let url = "/CkHistory/LogExport";
+        window.open(url, 'LOG', 'width=600,height=400');
+    }
+
+    function txtalchage(){
+        document.getElementById("txtnoteAlarm").classList.remove('savedalarm');
+    }
+
+    $(window).on('load', LOADWINDOW() );
+
+    function Wattingdata(){
+        setTimeout(Updatecbox,500);
+    }
+
+    function Updatecbox(){
+        if (lsroomsuser.length == 0 || lsledsuser.length == 0) {
+            Wattingdata();
+        }
+        else
+        {
+            updatecblisroom();
+            UpLEDincbLED('all');
+        }
+    }
+
+
+    function LOADWINDOW() {
+        if ("@IDLED" != "" || "@IDLOG" != "") {
+            CreateNewChart("@IDLED", "@IDLOG");
+        };
+        Updatecbox();
+    }
+
+
+</script>

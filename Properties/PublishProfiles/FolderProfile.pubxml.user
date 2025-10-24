@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121.
+-->
+<Project>
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <_PublishTargetUrl>C:\Users\Web_P3</_PublishTargetUrl>
+    <History>True|2024-11-16T06:33:38.7836073Z;False|2024-11-16T13:33:25.4391478+07:00;True|2024-11-16T13:27:44.8831706+07:00;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <DestinationConnectionStrings Include="LEDDataStringConnection">
+      <Value>Data Source=BAA\BAA%3bInitial Catalog=Dataled%3bUser ID=sa%3bPassword=Adgjmptw96%3bTrust Server Certificate=True</Value>
+    </DestinationConnectionStrings>
+    <DestinationConnectionStrings Include="UserLoginContextConnection">
+      <Value>Data Source=BAA\BAA%3bInitial Catalog=userDB%3bUser ID=sa%3bPassword=Adgjmptw96%3bTrust Server Certificate=True</Value>
+    </DestinationConnectionStrings>
+  </ItemGroup>
+  <ItemGroup>
+    <EFMigrations Include="WEB_SHOW_LED.Data.UserLoginContext">
+      <Value>Data Source=BAA\BAA%3bInitial Catalog=userDB%3bUser ID=sa%3bPassword=Adgjmptw96%3bTrust Server Certificate=True</Value>
+    </EFMigrations>
+    <EFMigrations Include="WEB_SHOW_LED.Models.Entities.DataledContext">
+      <Value>Data Source=BAA\BAA%3bInitial Catalog=userDB%3bUser ID=sa%3bPassword=Adgjmptw96%3bTrust Server Certificate=True</Value>
+    </EFMigrations>
+  </ItemGroup>
+</Project>
